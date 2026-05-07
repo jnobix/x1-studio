@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حجز موعد | محطة X1</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { background-color: #0a0a0a; color: white; font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; margin: 0; }
+        .booking-card { background: #1a1a1a; padding: 35px; border-radius: 25px; border: 1px solid #d4af37; width: 350px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); position: relative; }
+        h1 { color: #d4af37; margin-bottom: 30px; font-size: 1.8rem; text-shadow: 0 0 10px rgba(212, 175, 55, 0.3); }
+        .input-group { margin-bottom: 22px; text-align: right; }
+        label { display: block; margin-bottom: 10px; color: #d4af37; font-weight: bold; font-size: 0.95rem; }
+        input, select { width: 100%; padding: 14px; background: #000; border: 1px solid #333; color: #fff; border-radius: 12px; box-sizing: border-box; outline: none; font-size: 1rem; transition: 0.3s; }
+        input:focus, select:focus { border-color: #d4af37; box-shadow: 0 0 10px rgba(212, 175, 55, 0.2); }
+        .price-note { background: rgba(212, 175, 55, 0.1); border: 1px dashed #d4af37; padding: 18px; margin-bottom: 25px; border-radius: 15px; font-size: 0.9rem; color: #efefef; }
+        .submit-btn { background: linear-gradient(45deg, #d4af37, #f2d06b); color: #000; border: none; padding: 18px; width: 100%; border-radius: 12px; font-weight: bold; cursor: pointer; font-size: 1.1rem; transition: 0.4s; }
+        .submit-btn:hover { transform: scale(1.03); filter: brightness(1.1); }
+        .back-link { margin-top: 25px; color: #888; text-decoration: none; font-size: 0.9rem; display: inline-block; }
+        .back-link:hover { color: #fff; }
+        option { background: #1a1a1a; color: #fff; }
+    </style>
+</head>
+<body>
+
+    <div class="booking-card">
+        <h1>حجز موعد</h1>
+        
+        <div class="input-group">
+            <label><i class="fas fa-user"></i> الاسم الكامل</label>
+            <input type="text" id="userName" placeholder="اكتب اسمك هنا...">
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-calendar-day"></i> اختر يوم الحجز</label>
+            <select id="bookingDay">
+                <option value="الأحد">الأحد</option>
+                <option value="الاثنين">الاثنين</option>
+                <option value="الثلاثاء">الثلاثاء</option>
+                <option value="الأربعاء">الأربعاء</option>
+                <option value="الخميس">الخميس</option>
+                <option value="الجمعة">الجمعة</option>
+                <option value="السبت">السبت</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <label><i class="fas fa-clock"></i> اختر الوقت (الساعة)</label>
+            <input type="time" id="bookingTime">
+        </div>
+
+        <div class="price-note">
+            <i class="fas fa-money-bill-wave"></i> تكلفة الحجز 5,000 د.ع تضاف للسعر النهائي
+        </div>
+
+        <button type="button" class="submit-btn" onclick="sendBooking()">تأكيد عبر WhatsApp</button>
+    </div>
+
+    <a href="index.html" class="back-link">← العودة للرئيسية</a>
+
+    <script>
+        function sendBooking() {
+            const name = document.getElementById('userName').value.trim();
+            const dayName = document.getElementById('bookingDay').value;
+            const time = document.getElementById('bookingTime').value;
+
+            // الحصول على تاريخ اليوم (سنة-شهر-يوم) تلقائياً بالخلفية
+            const now = new Date();
+            const fullDate = now.getDate() + '/' + (now.getMonth() + 1) + '/' + now.getFullYear();
+
+            if (!name || !time) {
+                alert("يا طيب، يرجى كتابة اسمك واختيار الوقت المناسب لك.");
+                return;
+            }
+
+            const myNumber = "9647825923978";
+            
+            // تنسيق الرسالة للواتساب
+            const message = `*حجز جديد - محطة X1*%0A%0A` +
+                            `👤 *الاسم:* ${name}%0A` +
+                            `📅 *اليوم:* ${dayName}%0A` +
+                            `📆 *تاريخ الحجز:* ${fullDate}%0A` +
+                            `⏰ *الوقت:* ${time}%0A%0A` +
+                            `✅ موافق على رسوم الحجز (5,000 د.ع)`;
+
+            // الرابط المباشر
+            window.location.href = `https://wa.me/${myNumber}?text=${message}`;
+        }
+    </script>
+
+</body>
+</html>

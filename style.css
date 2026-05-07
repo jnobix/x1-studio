@@ -1,0 +1,159 @@
+/* 1. الإعدادات الأساسية - نظام الألوان الملكي */
+:root {
+    --gold: #d4af37;
+    --dark: #0f0f0f;
+    --card-bg: #1a1a1a;
+}
+
+body {
+    background-color: var(--dark);
+    color: var(--gold);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    margin-top: 30px;
+    text-align: center;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 25px;
+    width: 85%;
+}
+
+h1 {
+    font-size: 2.8rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+/* 2. تنسيق اللوغو الرئيسي */
+.main-logo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    border: 3px solid var(--gold);
+    background-color: #000;
+    object-fit: cover;
+    filter: drop-shadow(0px 0px 15px rgba(212, 175, 55, 0.4));
+}
+
+/* 3. تنسيق الحاويات (Main & Containers) */
+main, .gallery-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+    padding: 20px;
+}
+
+/* 4. تصميم المربعات (الرئيسية والمعرض) */
+.card-link, .category-card {
+    text-decoration: none !important;
+    color: inherit !important;
+}
+
+.menu-item, .category-card {
+    background-color: var(--card-bg);
+    border: 1px solid #333;
+    padding: 40px 20px;
+    width: 280px;
+    height: 300px;
+    border-radius: 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.4s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.menu-item:hover, .category-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-12px);
+    box-shadow: 0px 15px 35px rgba(212, 175, 55, 0.2);
+}
+
+/* 5. تنسيق الأيقونات الذهبية */
+.icon, .cat-icon {
+    font-size: 4.5rem;
+    color: var(--gold) !important;
+    margin-bottom: 20px;
+    filter: drop-shadow(0px 0px 12px rgba(212, 175, 55, 0.4));
+}
+
+/* 6. شريط معلومات الأصناف (تأثير الزجاج) */
+.cat-info {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(212, 175, 55, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff !important;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-top: 1px solid rgba(212, 175, 55, 0.3);
+}
+
+/* 7. تنسيق شبكة الصور (للصفحات الفرعية مثل modern.html) */
+.images-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    width: 90%;
+    margin-top: 30px;
+    padding: 20px;
+}
+
+.image-card {
+    background-color: var(--card-bg);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #333;
+    transition: 0.4s;
+    position: relative;
+}
+
+.image-card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    display: block;
+}
+
+.image-card:hover {
+    border-color: var(--gold);
+    transform: scale(1.03);
+}
+
+.image-label {
+    padding: 15px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--gold);
+    font-weight: bold;
+}
+
+/* 8. زر العودة */
+.back-link {
+    color: var(--gold) !important;
+    text-decoration: none !important;
+    margin: 40px 0;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+}
